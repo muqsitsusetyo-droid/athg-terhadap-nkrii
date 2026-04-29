@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permainan Pendidikan Pancasila Kelas 11 Bab 4</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    .card-flip { perspective: 1000px; }
+    .card-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-front, .card-back { backface-visibility: hidden; position: absolute; inset: 0; }
+    .card-back { transform: rotateY(180deg); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes confetti { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(720deg); opacity: 0; } }
+    .animate-in { animation: fadeIn 0.5s ease forwards; }
+    .pulse-anim { animation: pulse 2s infinite; }
+    .confetti { animation: confetti 1.5s ease forwards; }
+    .progress-bar { transition: width 0.5s ease; }
+    .btn-hover { transition: all 0.2s ease; }
+    .btn-hover:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .btn-hover:active { transform: translateY(0); }
+    .quiz-option { transition: all 0.2s ease; }
+    .quiz-option:hover:not(.disabled) { transform: translateX(4px); }
+    .quiz-option.correct { background: #059669 !important; color: white !important; border-color: #059669 !important; }
+    .quiz-option.wrong { background: #dc2626 !important; color: white !important; border-color: #dc2626 !important; }
+    .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+    .game-card { transition: all 0.3s ease; }
+    .game-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #1e3a5f 0%, #0f2027 50%, #203a43 100%);"><!-- SCREEN: START -->
+   <div id="screen-start" class="min-h-full flex items-center justify-center p-6">
+    <div class="text-center max-w-lg animate-in">
+     <div class="mb-6">
+      <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-red-600 to-yellow-500 flex items-center justify-center shadow-lg pulse-anim">
+       <svg width="56" height="56" viewbox="0 0 100 100" fill="none">
+        <!-- Lambang Pancasila: Garuda Pancasila Resmi --> <!-- Body Garuda (Emas) --> <ellipse cx="50" cy="40" rx="14" ry="16" fill="#FFD700" stroke="#B8860B" stroke-width="0.8" /> <!-- Head --> <circle cx="50" cy="28" r="11" fill="#FFD700" stroke="#B8860B" stroke-width="0.8" /> <!-- Eyes (Merah) --> <circle cx="46" cy="26" r="2.5" fill="#DC143C" /> <circle cx="54" cy="26" r="2.5" fill="#DC143C" /> <!-- Beak --> <path d="M 60 28 L 67 26 L 60 30 Z" fill="#DC143C" /> <!-- Neck line --> <line x1="50" y1="37" x2="50" y2="43" stroke="#B8860B" stroke-width="0.8" /> <!-- Left Wing (Merah) --> <path d="M 38 42 Q 25 38 22 50 Q 25 48 38 50 Z" fill="#DC143C" stroke="#8B0000" stroke-width="0.5" /> <path d="M 36 46 L 20 52" stroke="#8B0000" stroke-width="0.5" fill="none" /> <!-- Right Wing (Merah) --> <path d="M 62 42 Q 75 38 78 50 Q 75 48 62 50 Z" fill="#DC143C" stroke="#8B0000" stroke-width="0.5" /> <path d="M 64 46 L 80 52" stroke="#8B0000" stroke-width="0.5" fill="none" /> <!-- Shield (Perisai - Emas) --> <path d="M 35 58 L 50 52 L 65 58 L 65 75 Q 50 82 35 75 Z" fill="#FFD700" stroke="#B8860B" stroke-width="1" /> <!-- Shield Rim --> <path d="M 36 60 L 50 54 L 64 60" stroke="#8B0000" stroke-width="0.8" fill="none" /> <!-- 5 Sila Symbols in Shield --> <!-- Sila 1: Bintang (Star) --> <polygon points="50,56 51.5,60 56,60 52.5,63 54,67 50,64 46,67 48,63 44.5,60 49.5,60" fill="#DC143C" /> <!-- Sila 2: Chain rings --> <circle cx="42" cy="66" r="2" fill="none" stroke="#DC143C" stroke-width="0.6" /> <circle cx="46" cy="66" r="2" fill="none" stroke="#DC143C" stroke-width="0.6" /> <!-- Sila 3: Tree --> <line x1="50" y1="68" x2="50" y2="73" stroke="#DC143C" stroke-width="0.6" /> <!-- Sila 4: Bull head outline --> <circle cx="57" cy="68" r="1.5" fill="none" stroke="#DC143C" stroke-width="0.5" /> <!-- Sila 5: Rice and cotton --> <line x1="54" y1="70" x2="54" y2="73" stroke="#DC143C" stroke-width="0.5" />
+       </svg>
+      </div>
+     </div>
+     <h1 id="main-title" class="text-3xl md:text-4xl font-extrabold text-white mb-3 leading-tight">Permainan Pendidikan Pancasila</h1>
+     <p class="text-yellow-300 font-semibold text-lg mb-1">Kelas 11 — Bab 4</p>
+     <p class="text-blue-200 text-sm mb-8">Ancaman, Tantangan, Hambatan &amp; Gangguan terhadap NKRI</p>
+     <div class="space-y-3"><button onclick="startGame('quiz')" class="btn-hover w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg flex items-center justify-center gap-3"> <i data-lucide="help-circle" class="w-5 h-5"></i> Kuis Pilihan Ganda </button> <button onclick="startGame('truefalse')" class="btn-hover w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg flex items-center justify-center gap-3"> <i data-lucide="check-circle" class="w-5 h-5"></i> Benar atau Salah </button> <button onclick="startGame('match')" class="btn-hover w-full bg-gradient-to-r from-purple-500 to-pink-600 text-white font-bold py-4 px-6 rounded-xl shadow-lg flex items-center justify-center gap-3"> <i data-lucide="link" class="w-5 h-5"></i> Mencocokkan Pasangan </button> <button onclick="showMateri()" class="btn-hover w-full bg-white/10 border border-white/30 text-white font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-3"> <i data-lucide="book-open" class="w-5 h-5"></i> Materi Pembelajaran </button>
+     </div>
+     <p id="creator-text" class="text-blue-300/70 text-xs mt-8">Dibuat oleh: Muhammad Muqsit Susetyo</p>
+    </div>
+   </div><!-- SCREEN: MATERI -->
+   <div id="screen-materi" class="min-h-full p-6 hidden">
+    <div class="max-w-3xl mx-auto animate-in">
+     <div class="flex items-center justify-between mb-6"><button onclick="backToHome()" class="btn-hover bg-white/10 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm"> <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali </button>
+      <div class="text-white text-sm font-medium">
+       Slide <span id="m-current">1</span>/<span id="m-total">6</span>
+      </div>
+     </div>
+     <div id="materi-container" class="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20 min-h-96 flex flex-col justify-between animate-in"></div>
+     <div class="flex gap-3 justify-center mt-6"><button id="prev-btn" onclick="prevMateri()" class="btn-hover bg-white/10 text-white px-6 py-2 rounded-lg flex items-center gap-2"> <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya </button> <button id="next-btn" onclick="nextMateriOrHome()" class="btn-hover bg-emerald-600 text-white px-6 py-2 rounded-lg flex items-center gap-2"> Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i> </button>
+     </div>
+    </div>
+   </div><!-- SCREEN: QUIZ -->
+   <div id="screen-quiz" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto animate-in">
+     <div class="flex items-center justify-between mb-4"><button onclick="backToHome()" class="btn-hover bg-white/10 text-white px-3 py-2 rounded-lg flex items-center gap-1 text-sm"> <i data-lucide="x" class="w-4 h-4"></i> </button>
+      <div class="text-white text-sm font-medium">
+       Soal <span id="q-current">1</span>/<span id="q-total">10</span>
+      </div>
+     </div>
+     <div class="w-full bg-white/20 rounded-full h-2 mb-6">
+      <div id="q-progress" class="progress-bar bg-gradient-to-r from-yellow-400 to-green-400 h-2 rounded-full" style="width:10%"></div>
+     </div>
+     <div id="quiz-container"></div>
+    </div>
+   </div><!-- SCREEN: TRUE/FALSE -->
+   <div id="screen-truefalse" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto animate-in">
+     <div class="flex items-center justify-between mb-4"><button onclick="showScreen('start')" class="btn-hover bg-white/10 text-white px-3 py-2 rounded-lg flex items-center gap-1 text-sm"> <i data-lucide="x" class="w-4 h-4"></i> </button>
+      <div class="text-white text-sm font-medium">
+       Soal <span id="tf-current">1</span>/<span id="tf-total">10</span>
+      </div>
+     </div>
+     <div class="w-full bg-white/20 rounded-full h-2 mb-6">
+      <div id="tf-progress" class="progress-bar bg-gradient-to-r from-blue-400 to-purple-400 h-2 rounded-full" style="width:10%"></div>
+     </div>
+     <div id="tf-container"></div>
+    </div>
+   </div><!-- SCREEN: MATCH -->
+   <div id="screen-match" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto animate-in">
+     <div class="flex items-center justify-between mb-4"><button onclick="backToHome()" class="btn-hover bg-white/10 text-white px-3 py-2 rounded-lg flex items-center gap-1 text-sm"> <i data-lucide="x" class="w-4 h-4"></i> </button>
+      <div class="text-yellow-300 font-bold text-sm">
+       Skor: <span id="m-score">0</span>
+      </div>
+     </div>
+     <p class="text-blue-200 text-sm text-center mb-4">Pilih satu item dari kolom kiri, lalu pasangannya dari kolom kanan</p>
+     <div id="match-container" class="grid grid-cols-2 gap-3"></div>
+     <div id="match-feedback" class="mt-4 text-center hidden"></div>
+    </div>
+   </div><!-- SCREEN: RESULT -->
+   <div id="screen-result" class="min-h-full flex items-center justify-center p-6 hidden">
+    <div class="text-center max-w-md animate-in">
+     <div id="result-icon" class="text-6xl mb-4"></div>
+     <h2 id="result-title" class="text-2xl font-bold text-white mb-2"></h2>
+     <p id="result-desc" class="text-blue-200 mb-2"></p>
+     <div id="result-score" class="text-4xl font-extrabold text-yellow-300 mb-6"></div>
+     <div class="space-y-3"><button onclick="replayGame()" class="btn-hover w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-3 px-6 rounded-xl"> <i data-lucide="rotate-ccw" class="w-4 h-4 inline mr-2"></i>Main Lagi </button> <button onclick="showScreen('start')" class="btn-hover w-full bg-white/10 border border-white/30 text-white font-semibold py-3 px-6 rounded-xl"> <i data-lucide="home" class="w-4 h-4 inline mr-2"></i>Menu Utama </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// ============ MATERI DATA ============
+const materiSlides = [
+  {
+    title: "🎯 Pengertian ATHG",
+    content: `
+      <h2 class="text-2xl font-bold text-yellow-300 mb-4">Ancaman, Tantangan, Hambatan & Gangguan (ATHG)</h2>
+      <p class="text-blue-100 text-lg leading-relaxed mb-4">
+        <strong>ATHG</strong> adalah faktor-faktor yang dapat mengancam keutuhan dan kedaulatan Negara Kesatuan Republik Indonesia (NKRI). Memahami ATHG penting untuk memperkuat kesadaran bela negara setiap warga negara.
+      </p>
+      <div class="space-y-3">
+        <div class="bg-green-500/10 border-l-4 border-green-400 pl-4 py-2">
+          <p class="text-green-200"><strong>Fokus:</strong> ATHG dapat bersifat militer maupun non-militer</p>
+        </div>
+        <div class="bg-blue-500/10 border-l-4 border-blue-400 pl-4 py-2">
+          <p class="text-blue-200"><strong>Penting:</strong> Setiap warga negara harus siap menghadapi ATHG</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    title: "⚔️ Ancaman Terhadap NKRI",
+    content: `
+      <h2 class="text-2xl font-bold text-orange-300 mb-4">Ancaman</h2>
+      <p class="text-blue-100 mb-4">Usaha yang bersifat mengubah atau merombak kebijaksanaan negara yang dilakukan secara <strong>konsepsional</strong> melalui tindak kriminal dan politis.</p>
+      
+      <h3 class="text-lg font-bold text-orange-200 mb-3">Ancaman Militer:</h3>
+      <ul class="text-blue-100 space-y-2 mb-5">
+        <li>🪖 <strong>Agresi militer:</strong> Serangan langsung dari negara lain</li>
+        <li>🚁 <strong>Pelanggaran wilayah:</strong> Pelanggaran ruang udara dan laut</li>
+        <li>🕵️ <strong>Spionase:</strong> Pengintaian dan penyelundupan informasi</li>
+        <li>💣 <strong>Sabotase:</strong> Perusakan infrastruktur strategis</li>
+        <li>💥 <strong>Terorisme bersenjata:</strong> Serangan teror yang terorganisir</li>
+      </ul>
+
+      <h3 class="text-lg font-bold text-orange-200 mb-3">Ancaman Non-Militer:</h3>
+      <ul class="text-blue-100 space-y-2">
+        <li>💡 <strong>Ideologi:</strong> Penyebaran paham yang bertentangan dengan Pancasila</li>
+        <li>🏛️ <strong>Politik:</strong> Destabilisasi sistem pemerintahan</li>
+        <li>💰 <strong>Ekonomi:</strong> Manipulasi nilai tukar dan krisis finansial</li>
+        <li>👥 <strong>Sosial Budaya:</strong> Dekadensi moral dan krisis kepercayaan</li>
+        <li>📱 <strong>Teknologi Informasi:</strong> Cyber warfare dan hoax</li>
+      </ul>
+    `
+  },
+  {
+    title: "🎯 Tantangan Terhadap NKRI",
+    content: `
+      <h2 class="text-2xl font-bold text-cyan-300 mb-4">Tantangan</h2>
+      <p class="text-blue-100 mb-4">Hal atau usaha yang <strong>bertujuan menggugah kemampuan</strong>. Tantangan bersifat mendorong untuk berusaha lebih keras dan maju.</p>
+      
+      <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-lg p-4 mb-5">
+        <p class="text-cyan-100 font-semibold mb-2">Karakteristik Tantangan:</p>
+        <ul class="text-blue-100 space-y-2">
+          <li>✓ Berasal dari persaingan global</li>
+          <li>✓ Mendorong inovasi dan perkembangan</li>
+          <li>✓ Menuntut adaptasi dan peningkatan SDM</li>
+          <li>✓ Dapat menjadi peluang jika dihadapi dengan bijak</li>
+        </ul>
+      </div>
+
+      <h3 class="text-lg font-bold text-cyan-200 mb-3">Contoh Tantangan:</h3>
+      <ul class="text-blue-100 space-y-2">
+        <li>🌍 <strong>Globalisasi:</strong> Persaingan ekonomi dan budaya global</li>
+        <li>📈 <strong>Kompetisi Internasional:</strong> Persaingan pasar dan sumber daya</li>
+        <li>⚡ <strong>Perkembangan Teknologi:</strong> Revolusi digital dan AI</li>
+        <li>🤝 <strong>Integrasi Regional:</strong> Persaingan dalam organisasi regional</li>
+        <li>🌱 <strong>Isu Lingkungan:</strong> Perubahan iklim dan keberlanjutan</li>
+      </ul>
+    `
+  },
+  {
+    title: "🚧 Hambatan Terhadap NKRI",
+    content: `
+      <h2 class="text-2xl font-bold text-red-300 mb-4">Hambatan</h2>
+      <p class="text-blue-100 mb-4">Usaha yang berasal dari <strong>diri sendiri</strong> (internal) yang bersifat atau bertujuan melemahkan atau menghalangi negara secara <strong>tidak konsepsional</strong>.</p>
+      
+      <div class="bg-red-500/10 border border-red-400/30 rounded-lg p-4 mb-5">
+        <p class="text-red-100 font-semibold mb-2">Karakteristik Hambatan:</p>
+        <ul class="text-blue-100 space-y-2">
+          <li>✗ Berasal dari dalam negeri</li>
+          <li>✗ Akibat ketidaksadaran dan kelalaian</li>
+          <li>✗ Menghambat kemajuan dan persatuan</li>
+          <li>✗ Disebabkan oleh faktor sosial-ekonomi</li>
+        </ul>
+      </div>
+
+      <h3 class="text-lg font-bold text-red-200 mb-3">Contoh Hambatan:</h3>
+      <ul class="text-blue-100 space-y-2">
+        <li>👨‍👩‍👧‍👦 <strong>Kemiskinan:</strong> Ketidakmampuan ekonomi masyarakat</li>
+        <li>📚 <strong>Kebodohan:</strong> Rendahnya tingkat pendidikan</li>
+        <li>🏭 <strong>Keterbelakangan:</strong> Infrastruktur dan teknologi tertinggal</li>
+        <li>🔓 <strong>Korupsi:</strong> Penyimpangan sistem pemerintahan</li>
+        <li>⚠️ <strong>Rendahnya Kesadaran Bela Negara:</strong> Kurangnya patriotisme</li>
+        <li>🗣️ <strong>Konflik Horizontal:</strong> Perpecahan internal antar kelompok</li>
+      </ul>
+    `
+  },
+  {
+    title: "⚡ Gangguan Terhadap NKRI",
+    content: `
+      <h2 class="text-2xl font-bold text-pink-300 mb-4">Gangguan</h2>
+      <p class="text-blue-100 mb-4">Hal atau usaha yang berasal dari <strong>luar</strong> (eksternal) yang bersifat atau bertujuan melemahkan atau menghalangi negara secara <strong>tidak konsepsional</strong>.</p>
+      
+      <div class="bg-pink-500/10 border border-pink-400/30 rounded-lg p-4 mb-5">
+        <p class="text-pink-100 font-semibold mb-2">Karakteristik Gangguan:</p>
+        <ul class="text-blue-100 space-y-2">
+          <li>✗ Berasal dari luar negeri/eksternal</li>
+          <li>✗ Sengaja dimaksudkan untuk melemahkan</li>
+          <li>✗ Menggunakan cara-cara tidak langsung</li>
+          <li>✗ Memanfaatkan kelemahan internal</li>
+        </ul>
+      </div>
+
+      <h3 class="text-lg font-bold text-pink-200 mb-3">Contoh Gangguan:</h3>
+      <ul class="text-blue-100 space-y-2">
+        <li>🌐 <strong>Pengaruh Budaya Asing:</strong> Westernisasi dan dekadensi moral</li>
+        <li>📰 <strong>Penyebaran Hoax:</strong> Disinformasi dan propaganda</li>
+        <li>🎭 <strong>Provokasi Asing:</strong> Memanfaatkan perpecahan internal</li>
+        <li>🛰️ <strong>Cyber Attack:</strong> Serangan digital terhadap sistem pemerintah</li>
+        <li>💼 <strong>Infiltrasi Ekonomi:</strong> Dominasi perusahaan asing</li>
+        <li>🕵️ <strong>Operasi Intelijen:</strong> Spionase dan operasi khusus</li>
+      </ul>
+    `
+  },
+  {
+    title: "🛡️ Sistem Pertahanan & Bela Negara",
+    content: `
+      <h2 class="text-2xl font-bold text-green-300 mb-4">Sistem Pertahanan dan Keamanan</h2>
+      <p class="text-blue-100 mb-4">Indonesia menganut <strong>Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata)</strong> yang melibatkan seluruh rakyat.</p>
+      
+      <h3 class="text-lg font-bold text-green-200 mb-3">Komponen Sishankamrata:</h3>
+      <div class="space-y-3 mb-5">
+        <div class="bg-green-500/10 border-l-4 border-green-400 pl-4 py-2">
+          <p class="text-green-200 font-semibold">Komponen Utama: TNI</p>
+          <p class="text-blue-100 text-sm">Tentara Nasional Indonesia sebagai kekuatan pertahanan militer</p>
+        </div>
+        <div class="bg-blue-500/10 border-l-4 border-blue-400 pl-4 py-2">
+          <p class="text-blue-200 font-semibold">Komponen Keamanan: Polri</p>
+          <p class="text-blue-100 text-sm">Kepolisian Negara Republik Indonesia sebagai kekuatan keamanan</p>
+        </div>
+        <div class="bg-yellow-500/10 border-l-4 border-yellow-400 pl-4 py-2">
+          <p class="text-yellow-200 font-semibold">Komponen Pendukung: Rakyat</p>
+          <p class="text-blue-100 text-sm">Seluruh rakyat sebagai kekuatan pendukung dan mobilisasi</p>
+        </div>
+      </div>
+
+      <h3 class="text-lg font-bold text-green-200 mb-3">Bela Negara (UUD 1945):</h3>
+      <ul class="text-blue-100 space-y-2">
+        <li>📋 <strong>Pasal 27 ayat 3:</strong> "Setiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan negara"</li>
+        <li>📋 <strong>Pasal 30:</strong> Mengatur pertahanan negara</li>
+        <li>✓ Bela negara adalah <strong>hak dan kewajiban</strong> setiap warga negara</li>
+        <li>✓ Bentuk bela negara: militer dan non-militer</li>
+      </ul>
+    `
+  }
+];
+
+// ============ DATA KUIS ============
+const quizQuestions = [
+    { q: "Apa yang dimaksud dengan ancaman terhadap NKRI?", options: ["Usaha mengubah kebijaksanaan secara konsepsional melalui tindak kriminal/politis", "Hal yang menggugah kemampuan bangsa", "Usaha dari diri sendiri yang melemahkan", "Hal dari luar yang bersifat menghalangi"], answer: 0 },
+    { q: "Berikut ini yang termasuk ancaman militer adalah...", options: ["Globalisasi ekonomi", "Kemiskinan masyarakat", "Agresi militer negara lain", "Penyebaran budaya asing"], answer: 2 },
+    { q: "Sistem pertahanan yang dianut Indonesia adalah...", options: ["Sistem pertahanan aktif", "Sishankamrata", "Sistem pertahanan berlapis", "Sistem pertahanan nuklir"], answer: 1 },
+    { q: "Pasal berapa dalam UUD 1945 yang mengatur tentang bela negara?", options: ["Pasal 25 dan 26", "Pasal 27 ayat 3 dan Pasal 30", "Pasal 28 dan 29", "Pasal 31 dan 32"], answer: 1 },
+    { q: "Yang merupakan contoh ancaman non-militer di bidang ekonomi adalah...", options: ["Spionase asing", "Infiltrasi produk impor ilegal", "Pemberontakan bersenjata", "Pelanggaran wilayah udara"], answer: 1 },
+    { q: "Komponen utama dalam sistem pertahanan negara Indonesia adalah...", options: ["Rakyat terlatih", "TNI", "Polri", "Hansip"], answer: 1 },
+    { q: "Hambatan dalam konteks ATHG berasal dari...", options: ["Luar negeri", "Dalam diri sendiri/internal", "Organisasi internasional", "Negara tetangga"], answer: 1 },
+    { q: "Gangguan terhadap NKRI bersifat...", options: ["Konsepsional dari dalam", "Tidak konsepsional dari luar", "Konsepsional dari luar", "Tidak konsepsional dari dalam"], answer: 1 },
+    { q: "Berikut contoh tantangan bagi NKRI, kecuali...", options: ["Globalisasi", "Persaingan ekonomi internasional", "Kemiskinan struktural", "Perkembangan teknologi pesat"], answer: 2 },
+    { q: "Terorisme termasuk dalam kategori...", options: ["Tantangan", "Hambatan", "Gangguan", "Ancaman militer"], answer: 3 },
+    { q: "Ancaman yang bersifat mengubah stabilitas Politik dapat termasuk...", options: ["Agresi militer", "Destabilisasi sistem pemerintahan", "Kemiskinan", "Rendahnya pendidikan"], answer: 1 },
+    { q: "Komponen pendukung dalam Sishankamrata adalah...", options: ["Hanya TNI", "Hanya Polri", "Seluruh rakyat", "Hanya pejabat pemerintah"], answer: 2 },
+    { q: "Spionase dan penyelundupan informasi termasuk ancaman...", options: ["Non-militer di bidang sosial", "Militer", "Hambatan internal", "Tantangan ekonomi"], answer: 1 },
+    { q: "Westernisasi dan dekadensi moral merupakan contoh...", options: ["Ancaman militer", "Hambatan", "Gangguan dari luar", "Tantangan"], answer: 2 },
+    { q: "Korupsi dan kolusi dalam konteks ATHG termasuk...", options: ["Ancaman", "Hambatan", "Gangguan", "Tantangan"], answer: 1 },
+    { q: "Cyber warfare dapat dikategorikan sebagai...", options: ["Ancaman militer tradisional", "Ancaman militer modern", "Hambatan internal", "Tantangan global"], answer: 1 },
+    { q: "Rendahnya kesadaran bela negara masyarakat termasuk...", options: ["Ancaman eksternal", "Gangguan internasional", "Hambatan internal", "Tantangan regional"], answer: 2 },
+    { q: "Pemanfaatan perpecahan internal oleh pihak asing adalah contoh...", options: ["Ancaman militer", "Gangguan non-konsepsional", "Hambatan struktural", "Tantangan ekonomi"], answer: 1 },
+    { q: "Hoax dan disinformasi yang disebarkan dari luar negeri termasuk...", options: ["Hambatan pendidikan", "Gangguan di bidang informasi", "Ancaman direkta", "Tantangan sosial"], answer: 1 },
+    { q: "Pasal 27 ayat 3 UUD 1945 menyatakan bahwa...", options: ["Hanya TNI wajib bela negara", "Setiap WN berhak dan wajib ikut pertahanan negara", "Bela negara adalah hak optional", "Hanya rakyat yang bersenjata"], answer: 1 },
+    { q: "Infiltrasi ekonomi asing yang dominan terhadap perusahaan lokal termasuk...", options: ["Ancaman militer", "Gangguan ekonomi", "Hambatan perdagangan", "Tantangan industri"], answer: 1 },
+    { q: "Operasi intelijen asing di wilayah NKRI merupakan...", options: ["Tantangan persaingan", "Ancaman dan gangguan", "Hambatan birokrasi", "Tantangan teknologi"], answer: 1 },
+    { q: "Perubahan iklim global yang mengancam ketahanan pangan merupakan...", options: ["Ancaman militer", "Tantangan bagi NKRI", "Hambatan internal", "Gangguan ideologi"], answer: 1 },
+    { q: "Konflik horizontal antar kelompok masyarakat termasuk...", options: ["Ancaman dari luar", "Gangguan internasional", "Hambatan internal", "Tantangan persaingan"], answer: 2 },
+    { q: "Sabotase infrastruktur strategis negara termasuk...", options: ["Tantangan", "Hambatan", "Ancaman militer", "Gangguan sosial"], answer: 2 }
+];
+
+const tfQuestions = [
+    { q: "Ancaman militer meliputi agresi, spionase, dan sabotase.", answer: true },
+    { q: "Tantangan bersifat melemahkan dan berasal dari luar.", answer: false },
+    { q: "Hambatan berasal dari diri sendiri atau internal bangsa.", answer: true },
+    { q: "Sishankamrata adalah singkatan dari Sistem Pertahanan dan Keamanan Rakyat Semesta.", answer: true },
+    { q: "Polri merupakan komponen utama pertahanan negara.", answer: false },
+    { q: "Bela negara hanya kewajiban anggota TNI saja.", answer: false },
+    { q: "Globalisasi merupakan salah satu tantangan bagi NKRI.", answer: true },
+    { q: "Gangguan berasal dari dalam diri bangsa sendiri.", answer: false },
+    { q: "Pasal 30 UUD 1945 mengatur tentang pertahanan dan keamanan negara.", answer: true },
+    { q: "Kemiskinan dan kebodohan termasuk contoh hambatan bagi NKRI.", answer: true },
+    { q: "Terorisme internasional termasuk ancaman non-militer.", answer: false },
+    { q: "Ancaman ideologi adalah ancaman yang mencoba menyebarkan paham bertentangan dengan Pancasila.", answer: true },
+    { q: "Bela negara dapat dilakukan dalam bentuk militer dan non-militer.", answer: true },
+    { q: "Persaingan ekonomi internasional adalah contoh hambatan internal NKRI.", answer: false },
+    { q: "Cyber attack terhadap sistem pemerintah merupakan bentuk ancaman modern.", answer: true }
+];
+
+const matchPairs = [
+    { left: "Agresi militer", right: "Ancaman Militer" },
+    { left: "Globalisasi", right: "Tantangan" },
+    { left: "Kemiskinan", right: "Hambatan" },
+    { left: "Provokasi asing", right: "Gangguan" },
+    { left: "TNI", right: "Komponen Utama" },
+    { left: "Pasal 30 UUD 1945", right: "Bela Negara" }
+];
+
+// ============ STATE ============
+let currentGame = '';
+let currentQ = 0;
+let score = 0;
+let totalQ = 10;
+let currentMateriSlide = 0;
+let matchScore = 0;
+let matchedPairs = [];
+
+// ============ SCREENS ============
+function showScreen(name) {
+    document.querySelectorAll('[id^="screen-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('screen-' + name).classList.remove('hidden');
+    setTimeout(() => lucide.createIcons(), 50);
+}
+
+// ============ MATERI ============
+function showMateri() {
+    currentMateriSlide = 0;
+    showScreen('materi');
+    renderMateri();
+}
+
+function renderMateri() {
+    const slide = materiSlides[currentMateriSlide];
+    document.getElementById('m-current').textContent = currentMateriSlide + 1;
+    document.getElementById('m-total').textContent = materiSlides.length;
+    document.getElementById('prev-btn').disabled = currentMateriSlide === 0;
+    document.getElementById('prev-btn').style.opacity = currentMateriSlide === 0 ? '0.5' : '1';
+    document.getElementById('next-btn').disabled = false;
+    document.getElementById('next-btn').textContent = currentMateriSlide === materiSlides.length - 1 ? 'Menu Utama' : 'Selanjutnya';
+    if (currentMateriSlide === materiSlides.length - 1) {
+        document.getElementById('next-btn').innerHTML = 'Menu Utama <i data-lucide="home" class="w-4 h-4"></i>';
+    } else {
+        document.getElementById('next-btn').innerHTML = 'Selanjutnya <i data-lucide="chevron-right" class="w-4 h-4"></i>';
+    }
+    document.getElementById('materi-container').innerHTML = slide.content;
+    setTimeout(() => lucide.createIcons(), 50);
+}
+
+function nextMateri() {
+    if (currentMateriSlide < materiSlides.length - 1) {
+        currentMateriSlide++;
+        renderMateri();
+    }
+}
+
+function nextMateriOrHome() {
+    if (currentMateriSlide < materiSlides.length - 1) {
+        nextMateri();
+    } else {
+        backToHome();
+    }
+}
+
+function prevMateri() {
+    if (currentMateriSlide > 0) {
+        currentMateriSlide--;
+        renderMateri();
+    }
+}
+
+// ============ QUIZ ============
+function startGame(type) {
+    currentGame = type;
+    currentQ = 0;
+    score = 0;
+    if (type === 'quiz') {
+        totalQ = quizQuestions.length;
+        showScreen('quiz');
+        renderQuiz();
+    } else if (type === 'truefalse') {
+        totalQ = tfQuestions.length;
+        showScreen('truefalse');
+        renderTF();
+    } else if (type === 'match') {
+        matchScore = 0;
+        matchedPairs = [];
+        showScreen('match');
+        renderMatch();
+    }
+}
+
+function renderQuiz() {
+    const q = quizQuestions[currentQ];
+    document.getElementById('q-current').textContent = currentQ + 1;
+    document.getElementById('q-total').textContent = totalQ;
+    document.getElementById('q-progress').style.width = ((currentQ + 1) / totalQ * 100) + '%';
+    
+    // Shuffle options while tracking correct answer
+    const shuffledOptions = [...q.options];
+    const correctAnswer = q.options[q.answer];
+    shuffledOptions.sort(() => Math.random() - 0.5);
+    const newCorrectIdx = shuffledOptions.indexOf(correctAnswer);
+    
+    let html = `<div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20 animate-in">
+        <p class="text-white font-semibold text-lg mb-5">${q.q}</p>
+        <div class="space-y-3">`;
+    shuffledOptions.forEach((opt, i) => {
+        html += `<button onclick="answerQuiz(${i}, ${newCorrectIdx})" class="quiz-option w-full text-left bg-white/10 border border-white/20 text-white px-5 py-3 rounded-xl font-medium text-sm hover:bg-white/20" data-idx="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`;
+    });
+    html += `</div></div>`;
+    document.getElementById('quiz-container').innerHTML = html;
+}
+
+function answerQuiz(idx, correctIdx) {
+    const btns = document.querySelectorAll('#quiz-container .quiz-option');
+    btns.forEach(b => b.classList.add('disabled'));
+    btns[correctIdx].classList.add('correct');
+    if (idx !== correctIdx) btns[idx].classList.add('wrong');
+    else score++;
+    
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ >= totalQ) showResult();
+        else renderQuiz();
+    }, 1000);
+}
+
+function answerQuiz(idx) {
+    const q = quizQuestions[currentQ];
+    const btns = document.querySelectorAll('#quiz-container .quiz-option');
+    btns.forEach(b => b.classList.add('disabled'));
+    btns[q.answer].classList.add('correct');
+    if (idx !== q.answer) btns[idx].classList.add('wrong');
+    else score++;
+    
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ >= totalQ) showResult();
+        else renderQuiz();
+    }, 1000);
+}
+
+function answerQuiz(idx, correctIdx) {
+    const btns = document.querySelectorAll('#quiz-container .quiz-option');
+    btns.forEach(b => b.classList.add('disabled'));
+    btns[correctIdx].classList.add('correct');
+    if (idx !== correctIdx) btns[idx].classList.add('wrong');
+    else score++;
+    
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ >= totalQ) showResult();
+        else renderQuiz();
+    }, 1000);
+}
+
+// ============ TRUE/FALSE ============
+function renderTF() {
+    const q = tfQuestions[currentQ];
+    document.getElementById('tf-current').textContent = currentQ + 1;
+    document.getElementById('tf-total').textContent = totalQ;
+    document.getElementById('tf-progress').style.width = ((currentQ + 1) / totalQ * 100) + '%';
+    
+    let html = `<div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20 animate-in">
+        <p class="text-white font-semibold text-lg mb-6">${q.q}</p>
+        <div class="flex gap-4">
+            <button onclick="answerTF(true)" class="quiz-option flex-1 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold py-4 rounded-xl text-lg hover:bg-emerald-500/30">✓ BENAR</button>
+            <button onclick="answerTF(false)" class="quiz-option flex-1 bg-red-500/20 border border-red-400/40 text-red-200 font-bold py-4 rounded-xl text-lg hover:bg-red-500/30">✗ SALAH</button>
+        </div></div>`;
+    document.getElementById('tf-container').innerHTML = html;
+}
+
+function answerTF(ans) {
+    const q = tfQuestions[currentQ];
+    const btns = document.querySelectorAll('#tf-container .quiz-option');
+    btns.forEach(b => b.classList.add('disabled'));
+    const correctIdx = q.answer ? 0 : 1;
+    const selectedIdx = ans ? 0 : 1;
+    btns[correctIdx].classList.add('correct');
+    if (selectedIdx !== correctIdx) btns[selectedIdx].classList.add('wrong');
+    else score++;
+    
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ >= totalQ) showResult();
+        else renderTF();
+    }, 1000);
+}
+
+// ============ MATCH ============
+function renderMatch() {
+    document.getElementById('m-score').textContent = matchScore;
+    const shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+    let html = '';
+    
+    html += '<div class="space-y-2">';
+    matchPairs.forEach((p, i) => {
+        const matched = matchedPairs.includes(i);
+        html += `<button onclick="selectMatch('left',${i})" id="ml-${i}" class="match-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${matched ? 'bg-emerald-600 text-white opacity-60' : 'bg-white/10 border border-white/20 text-white hover:bg-white/20'}" ${matched ? 'disabled' : ''}>${p.left}</button>`;
+    });
+    html += '</div>';
+    
+    html += '<div class="space-y-2">';
+    shuffledRight.forEach((p, i) => {
+        const origIdx = matchPairs.indexOf(p);
+        const matched = matchedPairs.includes(origIdx);
+        html += `<button onclick="selectMatch('right',${origIdx})" id="mr-${origIdx}" class="match-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${matched ? 'bg-emerald-600 text-white opacity-60' : 'bg-yellow-500/10 border border-yellow-400/30 text-yellow-200 hover:bg-yellow-500/20'}" ${matched ? 'disabled' : ''}>${p.right}</button>`;
+    });
+    html += '</div>';
+    
+    document.getElementById('match-container').innerHTML = html;
+    document.getElementById('match-feedback').classList.add('hidden');
+}
+
+let matchLeft = null, matchRight = null;
+
+function selectMatch(side, idx) {
+    if (side === 'left') {
+        if (matchLeft !== null) document.getElementById('ml-' + matchLeft).classList.remove('ring-2', 'ring-yellow-400');
+        matchLeft = idx;
+        document.getElementById('ml-' + idx).classList.add('ring-2', 'ring-yellow-400');
+    } else {
+        if (matchRight !== null) document.getElementById('mr-' + matchRight).classList.remove('ring-2', 'ring-yellow-400');
+        matchRight = idx;
+        document.getElementById('mr-' + idx).classList.add('ring-2', 'ring-yellow-400');
+    }
+    
+    if (matchLeft !== null && matchRight !== null) {
+        const fb = document.getElementById('match-feedback');
+        fb.classList.remove('hidden');
+        if (matchLeft === matchRight) {
+            matchScore++;
+            matchedPairs.push(matchLeft);
+            fb.innerHTML = '<span class="text-emerald-400 font-bold">✓ Benar!</span>';
+            if (matchedPairs.length === matchPairs.length) {
+                score = matchScore;
+                totalQ = matchPairs.length;
+                setTimeout(() => showResult(), 800);
+                return;
+            }
+        } else {
+            fb.innerHTML = '<span class="text-red-400 font-bold">✗ Coba lagi!</span>';
+        }
+        matchLeft = null;
+        matchRight = null;
+        setTimeout(() => renderMatch(), 600);
+    }
+}
+
+// ============ RESULT ============
+function showResult() {
+    showScreen('result');
+    const pct = Math.round(score / totalQ * 100);
+    let icon, title, desc;
+    if (pct >= 80) { icon = '🏆'; title = 'Luar Biasa!'; desc = 'Kamu sangat menguasai materi ini!'; }
+    else if (pct >= 60) { icon = '⭐'; title = 'Bagus!'; desc = 'Pemahaman yang baik, terus tingkatkan!'; }
+    else { icon = '💪'; title = 'Semangat!'; desc = 'Pelajari lagi materinya dan coba kembali!'; }
+    
+    document.getElementById('result-icon').textContent = icon;
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-desc').textContent = desc;
+    document.getElementById('result-score').textContent = score + '/' + totalQ + ' (' + pct + '%)';
+}
+
+function replayGame() { startGame(currentGame); }
+
+function backToHome() {
+    currentGame = '';
+    currentQ = 0;
+    score = 0;
+    matchScore = 0;
+    matchedPairs = [];
+    showScreen('start');
+}
+
+// ============ SDK ============
+const defaultConfig = {
+    game_title: 'Permainan Pendidikan Pancasila',
+    creator_name: 'Muhammad Muqsit Susetyo',
+    background_color: '#1e3a5f',
+    text_color: '#ffffff',
+    font_family: 'Poppins',
+    font_size: 16
+};
+
+function applyConfig(config) {
+    const title = config.game_title || defaultConfig.game_title;
+    const creator = config.creator_name || defaultConfig.creator_name;
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+
+    document.getElementById('main-title').textContent = title;
+    document.getElementById('creator-text').textContent = 'Dibuat oleh: ' + creator;
+    document.body.style.fontFamily = font + ', sans-serif';
+    document.getElementById('main-title').style.fontSize = (size * 2) + 'px';
+}
+
+window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+        recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+        ["game_title", config.game_title || defaultConfig.game_title],
+        ["creator_name", config.creator_name || defaultConfig.creator_name]
+    ])
+});
+
+lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f3a3d5b06015fab',t:'MTc3NzQyMzA2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
